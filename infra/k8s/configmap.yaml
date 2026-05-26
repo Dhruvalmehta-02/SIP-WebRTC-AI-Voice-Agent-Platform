@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: voice-agent-secrets
+  namespace: voice-agent
+type: Opaque
+stringData:
+  GROQ_API_KEY: "replace-me"
+  DATABASE_URL: "postgresql+asyncpg://postgres:postgres@postgres:5432/voice_agent"
+  SECRET_KEY: "replace-me"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: voice-agent-config
+  namespace: voice-agent
+data:
+  LLM_PROVIDER: "groq"
+  LLM_MODEL: "llama-3.3-70b-versatile"
+  WHISPER_PROVIDER: "groq"
+  WHISPER_MODEL: "whisper-large-v3"
+  TTS_PROVIDER: "edge"
+  EDGE_TTS_VOICE: "en-US-AriaNeural"
+  REDIS_URL: "redis://redis:6379/0"
+  ASTERISK_HOST: "asterisk"
+  BACKEND_HOST: "0.0.0.0"
+  BACKEND_PORT: "8000"

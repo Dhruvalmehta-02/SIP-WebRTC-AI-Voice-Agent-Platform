@@ -1,0 +1,52 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "id": 1,
+      "title": "Calls Started",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "sum(rate(voice_agent_calls_started_total[5m])) by (source)", "legendFormat": "{{source}}" }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "id": 2,
+      "title": "Pipeline Latency (p95)",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "histogram_quantile(0.95, rate(voice_agent_stt_seconds_bucket[5m]))", "legendFormat": "STT" },
+        { "expr": "histogram_quantile(0.95, rate(voice_agent_agent_seconds_bucket[5m]))", "legendFormat": "Agent" },
+        { "expr": "histogram_quantile(0.95, rate(voice_agent_tts_seconds_bucket[5m]))", "legendFormat": "TTS" }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "id": 3,
+      "title": "Pipeline Errors",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "sum(rate(voice_agent_pipeline_errors_total[5m])) by (stage)", "legendFormat": "{{stage}}" }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["voice-agent"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "SIP AI Voice Agent",
+  "uid": "voice-agent",
+  "version": 1
+}
